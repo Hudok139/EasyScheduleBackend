@@ -8,6 +8,7 @@ import {
   Put,
 } from '@nestjs/common';
 import { AppointmentsService } from './appointments.service';
+import { CreateAppointmentDTO } from 'src/dto/appointment.dto';
 
 @Controller('appointments')
 export class AppointmentsController {
@@ -19,7 +20,7 @@ export class AppointmentsController {
   }
 
   @Post()
-  create(@Body() body: any) {
+  create(@Body() body: CreateAppointmentDTO) {
     return this.service.create(body);
   }
 

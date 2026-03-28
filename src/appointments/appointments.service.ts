@@ -1,5 +1,6 @@
 import { Injectable } from '@nestjs/common';
 import { createClient } from '@supabase/supabase-js';
+import { CreateAppointmentDTO } from 'src/dto/appointment.dto';
 
 @Injectable()
 export class AppointmentsService {
@@ -22,7 +23,7 @@ export class AppointmentsService {
     return data;
   }
 
-  async create(appointment: any) {
+  async create(appointment: CreateAppointmentDTO) {
     const { data, error } = await this.supabase
       .from('appointments')
       .insert([appointment])
